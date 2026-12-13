@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "CotizaYa",
+    "slug": "cotizaya",
+    "scheme": "cotizaya",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.luiss2080.cotizaya"
+    },
+    "android": {
+      "package": "com.luiss2080.cotizaya"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
