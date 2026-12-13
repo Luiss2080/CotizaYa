@@ -18,6 +18,16 @@
 
 </div>
 
+## 💡 Propuesta
+
+Cotizaciones que el cliente aprueba desde un enlace, con seguimiento hasta el cobro.
+
+**Para:** Carpinteros, imprentas e instaladores · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ---
 
 ## 🚀 Características
