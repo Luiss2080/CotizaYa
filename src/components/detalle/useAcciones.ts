@@ -102,7 +102,8 @@ export function useAccionesDetalle(c: Cotizacion | null, recargar: () => Promise
     if (!ok) return;
     await borrarCotizacion(db, c.id);
     toast({ texto: 'Cotización borrada', icono: 'trash' });
-    router.canGoBack() ? router.back() : router.replace('/cotizaciones');
+    if (router.canGoBack()) router.back();
+    else router.replace('/cotizaciones');
   }
 
   function menuPago(p: Pago) {
