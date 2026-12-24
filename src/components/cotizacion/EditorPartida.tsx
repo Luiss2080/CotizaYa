@@ -44,7 +44,7 @@ export function EditorPartida({ inicial, visible, onGuardar, onCerrar }: Props) 
             <Campo etiqueta="Cantidad" icono="layers-outline" placeholder="1" keyboardType="decimal-pad" value={cantidad} onChangeText={setCantidad} error={errores.cantidad} />
           </View>
           <View className="flex-1">
-            <Campo etiqueta="Precio unitario" icono="pricetag-outline" placeholder="0" keyboardType="decimal-pad" sufijo="Bs" value={precio} onChangeText={setPrecio} error={errores.precio} />
+            <Campo etiqueta="Precio unitario" icono="pricetag-outline" placeholder="Ej.: 120" keyboardType="decimal-pad" sufijo="Bs" value={precio} onChangeText={setPrecio} error={errores.precio} />
           </View>
         </View>
         <Text className="ml-[4px] text-[13px] font-negrita text-tinta">Unidad</Text>

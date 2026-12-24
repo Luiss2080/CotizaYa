@@ -44,7 +44,7 @@ export function ListaPartidas({ partidas, onEditar, onQuitar }: Props) {
                         {p.descripcion}
                       </Text>
                       <Text className="text-[12.5px] text-gris">
-                        {montoParaCampo(p.cantidad)} {p.unidad ?? 'unidad'} × {formatearMonto(p.precio)}
+                        {montoParaCampo(p.cantidad)}{p.unidad && p.unidad !== 'unidad' ? ` ${p.unidad}` : ''} × {formatearMonto(p.precio)}
                         {p.catalogo_id ? ' · del catálogo' : ''}
                       </Text>
                     </View>
