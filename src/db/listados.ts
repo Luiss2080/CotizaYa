@@ -10,10 +10,10 @@ export type Orden = 'recientes' | 'antiguas' | 'monto';
 export const FILTROS: { valor: FiltroEstado; texto: string }[] = [
   { valor: 'todas', texto: 'Todas' },
   { valor: 'pendiente', texto: 'Esperando' },
-  { valor: 'vistas', texto: 'Vistas' },
   { valor: 'aceptadas', texto: 'Aceptadas' },
   { valor: 'por_cobrar', texto: 'Por cobrar' },
   { valor: 'cobrada', texto: 'Cobradas' },
+  { valor: 'vistas', texto: 'Vistas' },
   { valor: 'vencida', texto: 'Vencidas' },
   { valor: 'rechazada', texto: 'Rechazadas' },
 ];
