@@ -9,7 +9,7 @@ import { Text } from './Texto';
 import { Pulsa } from './ui';
 
 const ESTILO = (pal: Paleta): Record<Actividad['tipo'], { icono: keyof typeof Ionicons.glyphMap; color: string; fondo: string; texto: string }> => ({
-  cotizacion: { icono: 'document-text', color: pal.acento, fondo: pal.marcaSuave, texto: 'Cotización' },
+  cotizacion: { icono: 'document-text', color: pal.acento, fondo: pal.marcaSuave, texto: 'Nueva cotización' },
   pago: { icono: 'cash', color: pal.exito, fondo: pal.exitoSuave, texto: 'Pago recibido' },
   aprobada: { icono: 'checkmark-done', color: pal.acento, fondo: pal.marcaSuave, texto: 'Aprobada' },
   apertura: { icono: 'eye', color: pal.aviso, fondo: pal.avisoSuave, texto: 'La vio el cliente' },
