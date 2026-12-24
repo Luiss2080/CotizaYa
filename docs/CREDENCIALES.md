@@ -1,6 +1,6 @@
 # Credenciales de prueba
 
-Las cuentas de demostración se crean solas la primera vez que se abre la app en modo desarrollo (`__DEV__`). En el login, la fila **«Acceso rápido de prueba»** completa el usuario y la contraseña con un toque (no entra sola: después se toca **Entrar**). Esa fila no aparece en la versión publicada.
+Las cuentas de demostración se crean solas la primera vez que se abre la app en modo desarrollo (`__DEV__`). En el login, la fila **«Acceso rápido de prueba»** completa el usuario y la contraseña con un toque (no entra sola: después se toca **Iniciar sesión**). Esa fila no aparece en la versión publicada.
 
 | Usuario | Contraseña | Nombre | Rol | Negocio | Para probar |
 |---|---|---|---|---|---|
