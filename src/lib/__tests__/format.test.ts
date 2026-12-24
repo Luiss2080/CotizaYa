@@ -6,7 +6,7 @@ describe('montos en bolivianos', () => {
     expect(formatearMonto(1234.5)).toBe('Bs 1.234,50');
     expect(formatearMonto(-3)).toBe('-Bs 3,00');
     expect(montoCorto(1200)).toBe('Bs 1.200');
-    expect(montoCorto(12.5)).toBe('Bs 12,50');
+    expect(montoCorto(1200.5)).toBe('Bs 1.201');
     expect(redondear(0.1 + 0.2)).toBe(0.3);
   });
 

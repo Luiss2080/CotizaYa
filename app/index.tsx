@@ -137,7 +137,7 @@ export default function Inicio() {
               <ContadorMonto valor={r.porCobrar} oculto={oculto} className="font-extra text-[42px] tracking-[-1px] text-tinta" adjustsFontSizeToFit numberOfLines={1} />
               <View className={esTablet ? 'flex-row gap-s' : 'gap-s'}>
                 <View className="flex-1 flex-row gap-s">
-                  <DatoChip icono="time" etiqueta="Esperando" valor={`${r.esperando} · ${oculto ? '•••' : montoCorto(r.montoEsperando)}`} alerta={r.vencenPronto > 0} />
+                  <DatoChip icono="time" etiqueta={`Esperando (${r.esperando})`} valor={oculto ? '•••' : montoCorto(r.montoEsperando)} alerta={r.vencenPronto > 0} />
                   <DatoChip icono="checkmark-circle" etiqueta="Aceptadas del mes" valor={String(r.aceptadasMes)} />
                 </View>
                 <View className="flex-1 flex-row gap-s">

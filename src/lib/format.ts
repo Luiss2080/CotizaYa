@@ -11,10 +11,9 @@ export function formatearMonto(valor: number): string {
   return `${negativo ? '-' : ''}Bs ${miles},${decimales}`;
 }
 
-/** Versión corta para chips y gráficos: sin centavos cuando son cero (1200 -> "Bs 1.200"). */
+/** Versión corta para chips y gráficos: sin centavos (1200,50 -> "Bs 1.201"). */
 export function montoCorto(valor: number): string {
-  const r = redondear(valor);
-  if (!Number.isInteger(r)) return formatearMonto(r);
+  const r = Math.round(valor);
   const miles = String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   return `${r < 0 ? '-' : ''}Bs ${miles}`;
 }
