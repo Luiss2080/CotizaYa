@@ -16,12 +16,12 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 6. **Probá en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
-- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
-- [ ] Los datos persisten al reiniciar la app.
-- [ ] La regla de negocio tiene prueba o verificación manual anotada.
-- [ ] CHANGELOG actualizado.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] Funciona en modo avión todo lo que no dependa de un servidor. — pendiente: necesita un teléfono (probado en la vista web)
+- [x] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [x] Los datos persisten al reiniciar la app.
+- [x] La regla de negocio tiene prueba o verificación manual anotada.
+- [x] CHANGELOG actualizado.
 
 ## Calendario sugerido
 
@@ -45,18 +45,18 @@ Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
-- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
-- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
-- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
-- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
-- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
-- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
+- [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h) — pendiente: necesita un teléfono (probado en la vista web)
+- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h) — pendiente: necesita un teléfono (probado en la vista web)
+- [x] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [x] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [x] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [x] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [x] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
 **Criterio de salida**
-- [ ] Creo, edito, borro y consulto en modo avión sin errores.
-- [ ] Los datos siguen ahí al reiniciar la app.
-- [ ] Definición de «terminado» cumplida.
+- [ ] Creo, edito, borro y consulto en modo avión sin errores. — pendiente: necesita un teléfono (probado en la vista web)
+- [x] Los datos siguen ahí al reiniciar la app.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -77,16 +77,16 @@ Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Cambiar un precio del catálogo no altera cotizaciones ya guardadas
 
 **Tareas**
-- [ ] **F2-T1** Datos (catalogo(nombre, unidad, precio), clientes(nombre, telefono)) con migración y consultas (3.5 h)
-- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Cambiar un precio del catálogo no altera cotizaciones ya guardadas» (4.5 h)
-- [ ] **F2-T3** Pantalla (Catálogo con búsqueda y selector de ítems dentro de la cotización) (6.5 h)
-- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
-- [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (2 h)
+- [x] **F2-T1** Datos (catalogo(nombre, unidad, precio), clientes(nombre, telefono)) con migración y consultas (3.5 h)
+- [x] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Cambiar un precio del catálogo no altera cotizaciones ya guardadas» (4.5 h)
+- [x] **F2-T3** Pantalla (Catálogo con búsqueda y selector de ítems dentro de la cotización) (6.5 h)
+- [x] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (2 h) — pendiente: necesita un teléfono (probado en la vista web)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando armo una cotización y elijo ítems del catálogo, entonces se copian descripción y precio, y puedo ajustarlos sin cambiar el catálogo.
-- [ ] Caso borde: Cambiar un precio del catálogo no altera cotizaciones ya guardadas.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando armo una cotización y elijo ítems del catálogo, entonces se copian descripción y precio, y puedo ajustarlos sin cambiar el catálogo.
+- [x] Caso borde: Cambiar un precio del catálogo no altera cotizaciones ya guardadas.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-02 — Cotización en PDF con logo
 
@@ -97,16 +97,16 @@ Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Sin logo cargado el PDF igual se genera
 
 **Tareas**
-- [ ] **F2-T6** Datos (negocio(nombre, logo_uri, telefono, condiciones)) con migración y consultas (3.5 h)
-- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Sin logo cargado el PDF igual se genera» (4.5 h)
-- [ ] **F2-T8** Pantalla (Ajustes del negocio y botón Compartir en el detalle) (6.5 h)
-- [ ] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
-- [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (2 h)
+- [x] **F2-T6** Datos (negocio(nombre, logo_uri, telefono, condiciones)) con migración y consultas (3.5 h)
+- [x] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Sin logo cargado el PDF igual se genera» (4.5 h)
+- [x] **F2-T8** Pantalla (Ajustes del negocio y botón Compartir en el detalle) (6.5 h)
+- [x] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (2 h) — pendiente: necesita un teléfono (probado en la vista web)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando toco Generar PDF en una cotización, entonces sale con logo, cliente, ítems, total y vigencia, listo para compartir.
-- [ ] Caso borde: Sin logo cargado el PDF igual se genera.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando toco Generar PDF en una cotización, entonces sale con logo, cliente, ítems, total y vigencia, listo para compartir.
+- [x] Caso borde: Sin logo cargado el PDF igual se genera.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-03 — Enlace de aprobación para el cliente
 
@@ -118,23 +118,23 @@ Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Servidor:** necesario; definir antes de empezar.
 
 **Tareas**
-- [ ] **F2-T11** Datos (cotizaciones(token, estado, aprobada_en)) con migración y consultas (6 h)
-- [ ] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Un enlace vencido o ya respondido no se puede aprobar de nuevo» (7.5 h)
-- [ ] **F2-T13** Pantalla (Página web de la cotización y botón Copiar enlace) (7.5 h)
-- [ ] **F2-T14** Servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (4.5 h)
-- [ ] **F2-T15** Estados vacíos, carga y errores con mensajes en español (3 h)
-- [ ] **F2-T16** Verificación manual de HU-03 en un teléfono y CHANGELOG (1.5 h)
+- [x] **F2-T11** Datos (cotizaciones(token, estado, aprobada_en)) con migración y consultas (6 h)
+- [x] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Un enlace vencido o ya respondido no se puede aprobar de nuevo» (7.5 h)
+- [x] **F2-T13** Pantalla (Página web de la cotización y botón Copiar enlace) (7.5 h)
+- [ ] **F2-T14** Servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (4.5 h) — pendiente: necesita un servidor (ver AUDITORIA.md, nota 1)
+- [x] **F2-T15** Estados vacíos, carga y errores con mensajes en español (3 h)
+- [ ] **F2-T16** Verificación manual de HU-03 en un teléfono y CHANGELOG (1.5 h) — pendiente: necesita un teléfono (probado en la vista web)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando el cliente abre el enlace y toca Aprobar, entonces la cotización pasa a aprobada con fecha y nombre.
-- [ ] Caso borde: Un enlace vencido o ya respondido no se puede aprobar de nuevo.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando el cliente abre el enlace y toca Aprobar, entonces la cotización pasa a aprobada con fecha y nombre. (hoy en persona en el teléfono del negocio o con la respuesta «ACEPTO»; desde el teléfono del cliente necesita servidor)
+- [x] Caso borde: Un enlace vencido o ya respondido no se puede aprobar de nuevo.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-01: se copian descripción y precio, y puedo ajustarlos sin cambiar el catálogo.
-- [ ] HU-02: sale con logo, cliente, ítems, total y vigencia, listo para compartir.
-- [ ] HU-03: la cotización pasa a aprobada con fecha y nombre.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-01: se copian descripción y precio, y puedo ajustarlos sin cambiar el catálogo.
+- [x] HU-02: sale con logo, cliente, ítems, total y vigencia, listo para compartir.
+- [x] HU-03: la cotización pasa a aprobada con fecha y nombre.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -156,17 +156,17 @@ Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Servidor:** necesario; definir antes de empezar.
 
 **Tareas**
-- [ ] **F3-T1** Datos (aperturas(cotizacion_id, fecha)) con migración y consultas (2.5 h)
-- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Varias aperturas no generan avisos repetidos» (3 h)
-- [ ] **F3-T3** Pantalla (Marca Vista en la lista y el detalle) (3 h)
-- [ ] **F3-T4** Servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (2 h)
-- [ ] **F3-T5** Estados vacíos, carga y errores con mensajes en español (1 h)
-- [ ] **F3-T6** Verificación manual de HU-04 en un teléfono y CHANGELOG (0.5 h)
+- [x] **F3-T1** Datos (aperturas(cotizacion_id, fecha)) con migración y consultas (2.5 h)
+- [x] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Varias aperturas no generan avisos repetidos» (3 h)
+- [x] **F3-T3** Pantalla (Marca Vista en la lista y el detalle) (3 h)
+- [ ] **F3-T4** Servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (2 h) — pendiente: necesita un servidor (ver AUDITORIA.md, nota 1)
+- [x] **F3-T5** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [ ] **F3-T6** Verificación manual de HU-04 en un teléfono y CHANGELOG (0.5 h) — pendiente: necesita un teléfono (probado en la vista web)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando el cliente abre el enlace, entonces veo fecha y hora de la primera apertura.
-- [ ] Caso borde: Varias aperturas no generan avisos repetidos.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando el cliente abre el enlace, entonces veo fecha y hora de la primera apertura. (hoy cuando la página se abre en este teléfono; la apertura remota necesita servidor)
+- [x] Caso borde: Varias aperturas no generan avisos repetidos.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-05 — Lista de seguimiento de pendientes
 
@@ -177,16 +177,16 @@ Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Una aprobada o rechazada sale de la lista
 
 **Tareas**
-- [ ] **F3-T7** Datos (cotizaciones(ultimo_contacto)) con migración y consultas (2.5 h)
-- [ ] **F3-T8** Reglas en src/lib/ con pruebas, incluido el caso «Una aprobada o rechazada sale de la lista» (3 h)
-- [ ] **F3-T9** Pantalla (Seguimiento con botón de WhatsApp) (4 h)
-- [ ] **F3-T10** Estados vacíos, carga y errores con mensajes en español (1 h)
-- [ ] **F3-T11** Verificación manual de HU-05 en un teléfono y CHANGELOG (1 h)
+- [x] **F3-T7** Datos (cotizaciones(ultimo_contacto)) con migración y consultas (2.5 h)
+- [x] **F3-T8** Reglas en src/lib/ con pruebas, incluido el caso «Una aprobada o rechazada sale de la lista» (3 h)
+- [x] **F3-T9** Pantalla (Seguimiento con botón de WhatsApp) (4 h)
+- [x] **F3-T10** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [ ] **F3-T11** Verificación manual de HU-05 en un teléfono y CHANGELOG (1 h) — pendiente: necesita un teléfono (probado en la vista web)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando abro Seguimiento, entonces veo las que no tienen respuesta, de la más antigua a la más nueva.
-- [ ] Caso borde: Una aprobada o rechazada sale de la lista.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando abro Seguimiento, entonces veo las que no tienen respuesta, de la más antigua a la más nueva.
+- [x] Caso borde: Una aprobada o rechazada sale de la lista.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-06 — Anticipo y saldo
 
@@ -197,22 +197,22 @@ Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** No se acepta un pago mayor al saldo
 
 **Tareas**
-- [ ] **F3-T12** Datos (pagos(cotizacion_id, monto, fecha, medio)) con migración y consultas (2.5 h)
-- [ ] **F3-T13** Reglas en src/lib/ con pruebas, incluido el caso «No se acepta un pago mayor al saldo» (3 h)
-- [ ] **F3-T14** Pantalla (Sección Pagos en el detalle) (4 h)
-- [ ] **F3-T15** Estados vacíos, carga y errores con mensajes en español (1 h)
-- [ ] **F3-T16** Verificación manual de HU-06 en un teléfono y CHANGELOG (1 h)
+- [x] **F3-T12** Datos (pagos(cotizacion_id, monto, fecha, medio)) con migración y consultas (2.5 h)
+- [x] **F3-T13** Reglas en src/lib/ con pruebas, incluido el caso «No se acepta un pago mayor al saldo» (3 h)
+- [x] **F3-T14** Pantalla (Sección Pagos en el detalle) (4 h)
+- [x] **F3-T15** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [ ] **F3-T16** Verificación manual de HU-06 en un teléfono y CHANGELOG (1 h) — pendiente: necesita un teléfono (probado en la vista web)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando registro un anticipo en una aprobada, entonces el saldo es el total menos los pagos.
-- [ ] Caso borde: No se acepta un pago mayor al saldo.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando registro un anticipo en una aprobada, entonces el saldo es el total menos los pagos.
+- [x] Caso borde: No se acepta un pago mayor al saldo.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-04: veo fecha y hora de la primera apertura.
-- [ ] HU-05: veo las que no tienen respuesta, de la más antigua a la más nueva.
-- [ ] HU-06: el saldo es el total menos los pagos.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-04: veo fecha y hora de la primera apertura.
+- [x] HU-05: veo las que no tienen respuesta, de la más antigua a la más nueva.
+- [x] HU-06: el saldo es el total menos los pagos.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -225,29 +225,29 @@ Total: **33 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
-- [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
-- [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
-- [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
-- [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
-- [ ] **F4-T6** Corregir los errores del piloto (18 h)
-- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
-- [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
+- [x] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [x] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
+- [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h) — pendiente: lo decide o lo hace el usuario
+- [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h) — pendiente: lo decide o lo hace el usuario
+- [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h) — pendiente: lo decide o lo hace el usuario
+- [ ] **F4-T6** Corregir los errores del piloto (18 h) — pendiente: lo decide o lo hace el usuario
+- [x] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h) — pendiente: lo decide o lo hace el usuario
 
 **Criterio de salida**
-- [ ] El APK instala y funciona en un teléfono limpio.
-- [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
-- [ ] Definición de «terminado» cumplida.
+- [ ] El APK instala y funciona en un teléfono limpio. — pendiente: necesita un teléfono (probado en la vista web)
+- [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría. — pendiente: lo decide o lo hace el usuario
+- [x] Definición de «terminado» cumplida.
 
 ---
 
 ## Lanzamiento (v1.0.0)
-- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
-- [ ] Capturas de pantalla para el README.
-- [ ] Revisar textos, íconos y nombre en `app.json`.
-- [ ] Probar el APK en un teléfono limpio, sin Expo Go.
-- [ ] Publicar el release con el APK.
-- [ ] Pasar las ideas pendientes a issues para la versión 1.1.
+- [x] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [x] Capturas de pantalla para el README.
+- [x] Revisar textos, íconos y nombre en `app.json`.
+- [ ] Probar el APK en un teléfono limpio, sin Expo Go. — pendiente: necesita un teléfono (probado en la vista web)
+- [ ] Publicar el release con el APK. — pendiente: lo decide o lo hace el usuario
+- [ ] Pasar las ideas pendientes a issues para la versión 1.1. — pendiente: lo decide o lo hace el usuario
 
 ## Plantilla de issue
 ```

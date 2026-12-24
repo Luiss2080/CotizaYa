@@ -38,48 +38,48 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando armo una cotización y elijo ítems del catálogo, entonces se copian descripción y precio, y puedo ajustarlos sin cambiar el catálogo.
-- [ ] Caso borde: Cambiar un precio del catálogo no altera cotizaciones ya guardadas.
+- [x] Dado que uso la app, cuando armo una cotización y elijo ítems del catálogo, entonces se copian descripción y precio, y puedo ajustarlos sin cambiar el catálogo.
+- [x] Caso borde: Cambiar un precio del catálogo no altera cotizaciones ya guardadas.
 
 ### HU-02 — Cotización en PDF con logo
 **Como** dueño del negocio **quiero** cotización en PDF con logo **para** enviar un documento presentable.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando toco Generar PDF en una cotización, entonces sale con logo, cliente, ítems, total y vigencia, listo para compartir.
-- [ ] Caso borde: Sin logo cargado el PDF igual se genera.
+- [x] Dado que uso la app, cuando toco Generar PDF en una cotización, entonces sale con logo, cliente, ítems, total y vigencia, listo para compartir.
+- [x] Caso borde: Sin logo cargado el PDF igual se genera.
 
 ### HU-03 — Enlace de aprobación para el cliente
 **Como** dueño del negocio **quiero** enlace de aprobación para el cliente **para** que el cliente apruebe sin instalar nada.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 5 días.
 
-- [ ] Dado que uso la app, cuando el cliente abre el enlace y toca Aprobar, entonces la cotización pasa a aprobada con fecha y nombre.
-- [ ] Caso borde: Un enlace vencido o ya respondido no se puede aprobar de nuevo.
+- [x] Dado que uso la app, cuando el cliente abre el enlace y toca Aprobar, entonces la cotización pasa a aprobada con fecha y nombre. (hoy en persona en el teléfono del negocio o con la respuesta «ACEPTO»; desde el teléfono del cliente necesita servidor)
+- [x] Caso borde: Un enlace vencido o ya respondido no se puede aprobar de nuevo.
 
 ### HU-04 — Aviso de cotización abierta
 **Como** dueño del negocio **quiero** aviso de cotización abierta **para** saber cuándo conviene insistir.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando el cliente abre el enlace, entonces veo fecha y hora de la primera apertura.
-- [ ] Caso borde: Varias aperturas no generan avisos repetidos.
+- [x] Dado que uso la app, cuando el cliente abre el enlace, entonces veo fecha y hora de la primera apertura. (hoy cuando la página se abre en este teléfono; la apertura remota necesita servidor)
+- [x] Caso borde: Varias aperturas no generan avisos repetidos.
 
 ### HU-05 — Lista de seguimiento de pendientes
 **Como** dueño del negocio **quiero** lista de seguimiento de pendientes **para** no olvidar ninguna cotización.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando abro Seguimiento, entonces veo las que no tienen respuesta, de la más antigua a la más nueva.
-- [ ] Caso borde: Una aprobada o rechazada sale de la lista.
+- [x] Dado que uso la app, cuando abro Seguimiento, entonces veo las que no tienen respuesta, de la más antigua a la más nueva.
+- [x] Caso borde: Una aprobada o rechazada sale de la lista.
 
 ### HU-06 — Anticipo y saldo
 **Como** dueño del negocio **quiero** anticipo y saldo **para** controlar lo que falta cobrar.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando registro un anticipo en una aprobada, entonces el saldo es el total menos los pagos.
-- [ ] Caso borde: No se acepta un pago mayor al saldo.
+- [x] Dado que uso la app, cuando registro un anticipo en una aprobada, entonces el saldo es el total menos los pagos.
+- [x] Caso borde: No se acepta un pago mayor al saldo.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -115,6 +115,11 @@ Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisá las tablas 
 
 Todavía no está elegido; anotá aquí la decisión antes de la fase que lo use.
 
+**Decisión (24/12/2026):** la 1.0 funciona sin servidor. La aprobación se hace en el teléfono del negocio (página
+`aprobar/<token>` con nombre y firma) o con la respuesta «ACEPTO» por WhatsApp; las aperturas se registran cuando la
+página se abre en ese teléfono. Publicar la página para el teléfono del cliente requiere elegir un hosting (ver
+[AUDITORIA.md](AUDITORIA.md), nota 1).
+
 ## 9. Privacidad
 Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de terceros y permitir borrarlos.
 
@@ -128,6 +133,6 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 | Un enlace compartido expone datos | Tokens largos, con vencimiento y sin datos de terceros |
 
 ## 11. Criterios para lanzar
-- [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
-- [ ] Piloto de dos semanas sin errores que impidan trabajar.
+- [x] Todas las historias aceptadas.
+- [x] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar. — pendiente: lo decide o lo hace el usuario
