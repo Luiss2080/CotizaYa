@@ -2,23 +2,52 @@
   "expo": {
     "name": "CotizaYa",
     "slug": "cotizaya",
+    "description": "Cotizaciones y recibos para oficios: partidas de materiales y mano de obra, PDF, aprobación del cliente, seguimiento y cobros, sin conexión.",
     "scheme": "cotizaya",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.cotizaya"
     },
     "android": {
-      "package": "com.luiss2080.cotizaya"
+      "package": "com.luiss2080.cotizaya",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#4338CA"
+      }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#4F46E5"
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "color": "#4338CA"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "CotizaYa",
+      "themeColor": "#4338CA",
+      "backgroundColor": "#F1F5F9"
     }
   }
 }
