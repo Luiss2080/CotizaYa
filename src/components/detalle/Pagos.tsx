@@ -37,7 +37,7 @@ export function ListaPagos({ pagos, total, hoy, onPago }: Props) {
                 <Ionicons name={medio.icono} size={20} color={pal.exito} />
               </View>
               <View className="flex-1">
-                <Text className="font-extra text-[15px] text-tinta">{p.nota || (i === pagos.length - 1 ? 'Anticipo' : 'Pago')}</Text>
+                <Text className="font-extra text-[15px] text-tinta">{p.nota || (pagos.length > 1 && i === pagos.length - 1 ? 'Anticipo' : 'Pago')}</Text>
                 <Text className="text-[12.5px] text-gris">
                   {numeroRecibo(p.numero)} · {medio.texto} · {fechaAmigable(p.fecha, hoy)}
                   {p.hora ? ` ${p.hora}` : ''}
