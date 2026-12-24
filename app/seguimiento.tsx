@@ -58,7 +58,7 @@ export default function Seguimiento() {
     const vencida = estadoVisible(c, hoy) === 'vencida';
     return (
       <View className="gap-s py-xs">
-        <FilaCotizacion c={c} hoy={hoy} onPress={() => router.push(`/cotizacion/${c.id}`)} />
+        <FilaCotizacion c={c} hoy={hoy} sinEstado={!vencida} onPress={() => router.push(`/cotizacion/${c.id}`)} />
         <View className="flex-row flex-wrap items-center gap-s pl-14">
           <Insignia texto={dias === 0 ? 'Contactado hoy' : `${dias} ${dias === 1 ? 'día' : 'días'} sin respuesta`} tono={dias >= limite ? 'deuda' : 'neutro'} icono="time-outline" />
           {c.ultimo_contacto ? <Text className="text-[12px] text-gris">Último mensaje {fechaAmigable(c.ultimo_contacto.slice(0, 10), hoy).toLowerCase()}</Text> : null}

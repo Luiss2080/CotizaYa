@@ -10,10 +10,10 @@ import { InsigniaEstado } from './InsigniaEstado';
 import { Text } from './Texto';
 import { Avatar, Pulsa } from './ui';
 
-type Props = { c: Cotizacion; hoy: string; onPress: () => void; onLongPress?: () => void; oculto?: boolean; sinCliente?: boolean };
+type Props = { c: Cotizacion; hoy: string; onPress: () => void; onLongPress?: () => void; oculto?: boolean; sinCliente?: boolean; sinEstado?: boolean };
 
 /** Fila de una cotización: cliente, trabajo, número y fecha, total, estado y la marca «Vista» (HU-04). */
-export function FilaCotizacion({ c, hoy, onPress, onLongPress, oculto, sinCliente }: Props) {
+export function FilaCotizacion({ c, hoy, onPress, onLongPress, oculto, sinCliente, sinEstado }: Props) {
   const pal = usePaleta();
   const estado = estadoVisible(c, hoy);
   const total = totalDe(c);
@@ -39,12 +39,16 @@ export function FilaCotizacion({ c, hoy, onPress, onLongPress, oculto, sinClient
         <Text className="font-extra text-[15px] text-tinta" numberOfLines={1}>
           {sinCliente ? c.concepto : c.cliente}
         </Text>
-        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
-          {sinCliente ? '' : `${c.concepto} · `}
+        {sinCliente ? null : (
+          <Text className="text-[13px] text-tinta" numberOfLines={1}>
+            {c.concepto}
+          </Text>
+        )}
+        <Text className="text-[12px] text-gris" numberOfLines={1}>
           {numeroCotizacion(c.numero)} · {fechaAmigable(c.fecha, hoy)}
         </Text>
         <View className="mt-[2px] flex-row flex-wrap items-center gap-xs">
-          <InsigniaEstado estado={estado} />
+          {sinEstado ? null : <InsigniaEstado estado={estado} />}
           {vista ? (
             <View className="flex-row items-center gap-[3px]" accessibilityElementsHidden>
               <Ionicons name="eye" size={13} color={pal.acento} />
