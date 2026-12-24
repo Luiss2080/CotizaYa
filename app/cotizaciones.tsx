@@ -182,7 +182,7 @@ export default function Cotizaciones() {
         <Cargando filas={6} />
       ) : lista.length === 0 ? (
         <Aviso
-          titulo={buscado || filtro !== 'todas' ? 'No hay coincidencias' : 'Todavía no hay registros'}
+          titulo={buscado || filtro !== 'todas' ? 'No hay coincidencias' : 'Todavía no hay cotizaciones'}
           mensaje={buscado || filtro !== 'todas' ? 'Prueba con otro filtro o quita la búsqueda.' : 'Arma tu primera cotización con el botón Cotizar.'}
           imagen={buscado || filtro !== 'todas' ? imagenes.vacios.busqueda : imagenes.vacios.cotizaciones}
           accion={buscado || filtro !== 'todas' ? undefined : 'Nueva cotización'}
