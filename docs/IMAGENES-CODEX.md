@@ -280,14 +280,14 @@ Rubro: {RUBRO}
 
 ## Lista de control al recibir las imágenes
 
-- [ ] Colores de la paleta (índigo, índigo profundo, hielo e índigo noche), sin verde dominante.
-- [ ] Sin texto, logos reales ni marcas de agua (revisar herramientas, latas, cajas y camionetas).
-- [ ] Zonas libres despejadas (izquierda de las cabeceras, centro del pie).
-- [ ] Las curvas inferiores terminan en `#F1F5F9` o en blanco, según la imagen.
-- [ ] Los PNG transparentes tienen alfa real (sin cuadriculado ni fondo blanco); esquinas negras redondeadas → se rellenan.
-- [ ] La tablilla del splash es igual a la del ícono.
-- [ ] Cada archivo pesa menos de 500 KB.
-- [ ] Un commit por imagen («Imagen: <nombre>») y otro por cada cambio de código que la use.
+- [x] Colores de la paleta (índigo, índigo profundo, hielo e índigo noche), sin verde dominante.
+- [x] Sin texto, logos reales ni marcas de agua (revisar herramientas, latas, cajas y camionetas).
+- [x] Zonas libres despejadas (izquierda de las cabeceras, centro del pie).
+- [x] Las curvas inferiores terminan en `#F1F5F9` o en blanco, según la imagen.
+- [x] Los PNG transparentes tienen alfa real (sin cuadriculado ni fondo blanco); esquinas negras redondeadas → se rellenan.
+- [x] La tablilla del splash es igual a la del ícono.
+- [x] Cada archivo pesa menos de 500 KB.
+- [x] Un commit por imagen («Imagen: <nombre>») y otro por cada cambio de código que la use.
 
 ## Inventario
 
