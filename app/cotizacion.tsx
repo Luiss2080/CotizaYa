@@ -155,7 +155,7 @@ export default function CotizacionFormulario() {
         <View className="flex-row flex-wrap gap-s">
           <BotonDegradado texto="Del catálogo" icono="pricetags-outline" variante="contorno" className="min-w-[150px] flex-1" onPress={() => setHoja('catalogo')} />
           <BotonDegradado
-            texto="Escribir partida"
+            texto="A mano"
             icono="create-outline"
             variante="contorno"
             className="min-w-[150px] flex-1"
