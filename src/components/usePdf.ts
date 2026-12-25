@@ -9,7 +9,7 @@ import { numeroCotizacion, numeroRecibo } from '../lib/cotizacion';
 import { htmlCotizacion, htmlRecibo } from '../lib/documentos';
 import { firmaADataUri } from '../lib/firma';
 import { mostrarTelefono } from '../lib/mensajes';
-import { diaLocal } from '../lib/format';
+import { diaLocal, hoyISO } from '../lib/format';
 import { imagenes } from '../ui/imagenes';
 import { useDialogos } from './ui';
 
@@ -43,7 +43,7 @@ export function usePdf() {
             notas: c.notas,
             aprobada: c.aprobada_en && c.aprobada_por ? { por: c.aprobada_por, en: diaLocal(c.aprobada_en), firma: firmaADataUri(c.firma) } : null,
           },
-          new Date().toISOString().slice(0, 10),
+          hoyISO(),
           n.marca,
         );
         await compartirPdf(html, `Cotización ${numeroCotizacion(c.numero)}`);
@@ -62,7 +62,7 @@ export function usePdf() {
         const antes = pagos.filter((p) => p.numero < pago.numero).reduce((s, p) => s + p.monto, 0);
         const html = htmlRecibo(
           { negocio: n.datos, recibo: pago.numero, cotizacion: c.numero, cliente: c.cliente, concepto: c.concepto, fecha: pago.fecha, hora: pago.hora, monto: pago.monto, medio: pago.medio, nota: pago.nota, total: totalDe(c), pagadoAntes: antes },
-          new Date().toISOString().slice(0, 10),
+          hoyISO(),
           n.marca,
         );
         await compartirPdf(html, `Recibo ${numeroRecibo(pago.numero)}`);
