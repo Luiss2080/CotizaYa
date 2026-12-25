@@ -13,7 +13,7 @@ import { aprobarCotizacion, listarItems, obtenerPorToken, rechazarCotizacion, re
 import { leerNegocio, type Negocio } from '../../src/db/negocio';
 import { calcularTotales, numeroCotizacion, puedeResponder, venceEl } from '../../src/lib/cotizacion';
 import { fechaCorta } from '../../src/lib/fechas';
-import { formatearMonto, hoyISO } from '../../src/lib/format';
+import { diaLocal, formatearMonto, hoyISO } from '../../src/lib/format';
 import { mostrarTelefono } from '../../src/lib/mensajes';
 import { imagenes } from '../../src/ui/imagenes';
 import { avisarAhora } from '../../src/ui/notificaciones';
@@ -117,7 +117,7 @@ export default function PaginaCliente() {
       {c.firma ? (
         <Aparece indice={3}>
           <Hoja relleno={espacios.xl} className="gap-s">
-            <TituloSeccion titulo={`Aprobada por ${c.aprobada_por}`} subtitulo={c.aprobada_en ? fechaCorta(c.aprobada_en) : undefined} />
+            <TituloSeccion titulo={`Aprobada por ${c.aprobada_por}`} subtitulo={c.aprobada_en ? fechaCorta(diaLocal(c.aprobada_en)) : undefined} />
             <VerFirma firma={c.firma} />
           </Hoja>
         </Aparece>

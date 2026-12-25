@@ -8,7 +8,7 @@ import { Text } from '../src/components/Texto';
 import { Aparece, Aviso, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, TituloSeccion, useDialogos } from '../src/components/ui';
 import { borrarReclamo, cambiarEstadoReclamo, crearReclamo, listarReclamos, type EstadoReclamo, type Reclamo } from '../src/db/negocioDatos';
 import { fechaAmigable } from '../src/lib/fechas';
-import { hoyISO } from '../src/lib/format';
+import { diaLocal, hoyISO } from '../src/lib/format';
 import { useDiseno } from '../src/ui/diseno';
 import { imagenes } from '../src/ui/imagenes';
 import { espacios } from '../src/ui/tokens';
@@ -76,7 +76,7 @@ export default function Reclamos() {
   }
 
   function compartir(r: Reclamo) {
-    void Share.share({ message: `CotizaYa · ${r.tema}\n${r.detalle}\nEstado: ${ESTADO[r.estado].texto} (desde el ${fechaAmigable(r.actualizado_en.slice(0, 10))})` }).catch(() => undefined);
+    void Share.share({ message: `CotizaYa · ${r.tema}\n${r.detalle}\nEstado: ${ESTADO[r.estado].texto} (desde el ${fechaAmigable(diaLocal(r.actualizado_en))})` }).catch(() => undefined);
   }
 
   function menu(r: Reclamo) {
@@ -139,7 +139,7 @@ export default function Reclamos() {
                 <Seguimiento estado={r.estado} />
                 <View className="flex-row items-center justify-between">
                   <Text className="text-[12px] text-gris">
-                    Creado {fechaAmigable(r.creado_en.slice(0, 10), hoy)} · actualizado {fechaAmigable(r.actualizado_en.slice(0, 10), hoy)}
+                    Creado {fechaAmigable(diaLocal(r.creado_en), hoy)} · actualizado {fechaAmigable(diaLocal(r.actualizado_en), hoy)}
                   </Text>
                   <Ionicons name="ellipsis-horizontal" size={18} color={pal.gris} />
                 </View>

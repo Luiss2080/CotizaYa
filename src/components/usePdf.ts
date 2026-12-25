@@ -9,6 +9,7 @@ import { numeroCotizacion, numeroRecibo } from '../lib/cotizacion';
 import { htmlCotizacion, htmlRecibo } from '../lib/documentos';
 import { firmaADataUri } from '../lib/firma';
 import { mostrarTelefono } from '../lib/mensajes';
+import { diaLocal } from '../lib/format';
 import { imagenes } from '../ui/imagenes';
 import { useDialogos } from './ui';
 
@@ -40,7 +41,7 @@ export function usePdf() {
             descuento: c.descuento,
             partidas,
             notas: c.notas,
-            aprobada: c.aprobada_en && c.aprobada_por ? { por: c.aprobada_por, en: c.aprobada_en.slice(0, 10), firma: firmaADataUri(c.firma) } : null,
+            aprobada: c.aprobada_en && c.aprobada_por ? { por: c.aprobada_por, en: diaLocal(c.aprobada_en), firma: firmaADataUri(c.firma) } : null,
           },
           new Date().toISOString().slice(0, 10),
           n.marca,

@@ -17,7 +17,7 @@ import { Aparece, Aviso, BotonDegradado, BotonRedondo, Cargando, EncabezadoApp, 
 import { listarItems, listarPagos, obtenerCotizacion, saldoCotizacion, totalDe, type Cotizacion, type ItemGuardado, type Pago } from '../../src/db/cotizaciones';
 import { calcularTotales, estadoVisible, numeroCotizacion, siguientePaso } from '../../src/lib/cotizacion';
 import { fechaCorta } from '../../src/lib/fechas';
-import { formatearMonto, hoyISO } from '../../src/lib/format';
+import { diaLocal, formatearMonto, hoyISO } from '../../src/lib/format';
 import { useDiseno } from '../../src/ui/diseno';
 import { usePaleta } from '../../src/ui/paleta';
 import { espacios } from '../../src/ui/tokens';
@@ -152,7 +152,7 @@ export default function DetalleCotizacion() {
           {aceptada && c.firma ? (
             <Aparece indice={2}>
               <Hoja relleno={espacios.xl} className="gap-s">
-                <TituloSeccion titulo="Firma de aprobación" subtitulo={`${c.aprobada_por} · ${c.aprobada_en ? fechaCorta(c.aprobada_en) : ''}`} />
+                <TituloSeccion titulo="Firma de aprobación" subtitulo={`${c.aprobada_por} · ${c.aprobada_en ? fechaCorta(diaLocal(c.aprobada_en)) : ''}`} />
                 <VerFirma firma={c.firma} />
               </Hoja>
             </Aparece>

@@ -6,6 +6,7 @@ import { saldoCotizacion, totalDe, type Cotizacion } from '../../db/cotizaciones
 import { diasEntre, fechaCorta } from '../../lib/fechas';
 import { estadoVisible, numeroCotizacion, venceEl } from '../../lib/cotizacion';
 import { mostrarTelefono } from '../../lib/mensajes';
+import { diaLocal } from '../../lib/format';
 import { usePaleta } from '../../ui/paleta';
 import { InsigniaEstado } from '../InsigniaEstado';
 import { Text } from '../Texto';
@@ -38,8 +39,8 @@ export function Resumen({ c, hoy }: { c: Cotizacion; hoy: string }) {
       <View className="flex-row flex-wrap gap-x-l gap-y-xs">
         <Dato icono="calendar-outline" texto={`Del ${fechaCorta(c.fecha)}`} />
         {c.estado === 'pendiente' ? <Dato icono="hourglass-outline" texto={quedan >= 0 ? `Vence el ${fechaCorta(vence)} (${quedan === 0 ? 'hoy' : `${quedan} d`})` : `Venció el ${fechaCorta(vence)}`} alerta={quedan <= 3} /> : null}
-        {c.aprobada_en ? <Dato icono="checkmark-done-outline" texto={`Aprobada por ${c.aprobada_por} el ${fechaCorta(c.aprobada_en)}`} /> : null}
-        {c.rechazada_en ? <Dato icono="close-circle-outline" texto={`Rechazada el ${fechaCorta(c.rechazada_en)}${c.motivo_rechazo ? `: ${c.motivo_rechazo}` : ''}`} /> : null}
+        {c.aprobada_en ? <Dato icono="checkmark-done-outline" texto={`Aprobada por ${c.aprobada_por} el ${fechaCorta(diaLocal(c.aprobada_en))}`} /> : null}
+        {c.rechazada_en ? <Dato icono="close-circle-outline" texto={`Rechazada el ${fechaCorta(diaLocal(c.rechazada_en))}${c.motivo_rechazo ? `: ${c.motivo_rechazo}` : ''}`} /> : null}
       </View>
       {c.primera_apertura ? (
         <View className="flex-row items-center gap-s rounded-campo bg-marca-suave p-m" accessible>

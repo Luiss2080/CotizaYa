@@ -8,7 +8,7 @@ import { Text } from '../src/components/Texto';
 import { Aparece, BotonDegradado, EncabezadoApp, FilaDato, Hoja, Pantalla, TituloSeccion, useDialogos } from '../src/components/ui';
 import { compartirTexto, elegirArchivoTexto } from '../src/lib/archivos';
 import { fechaCorta } from '../src/lib/fechas';
-import { hoyISO } from '../src/lib/format';
+import { diaLocal, hoyISO } from '../src/lib/format';
 import { vaciarDatos } from '../src/db/clientes';
 import { crearRespaldo, leerRespaldo, restaurarRespaldo, resumenRespaldo } from '../src/lib/respaldo';
 import { imagenes } from '../src/ui/imagenes';
@@ -44,7 +44,7 @@ export default function Respaldo() {
       const n = resumenRespaldo(r);
       const ok = await confirmar({
         titulo: 'Restaurar el respaldo',
-        mensaje: `Del ${fechaCorta(r.creado.slice(0, 10))}: ${n.clientes} clientes, ${n.cotizaciones} cotizaciones, ${n.pagos} pagos y ${n.catalogo} ítems del catálogo. Reemplaza todos los datos actuales del negocio y no se puede deshacer.`,
+        mensaje: `Del ${fechaCorta(diaLocal(r.creado))}: ${n.clientes} clientes, ${n.cotizaciones} cotizaciones, ${n.pagos} pagos y ${n.catalogo} ítems del catálogo. Reemplaza todos los datos actuales del negocio y no se puede deshacer.`,
         icono: 'cloud-upload-outline',
         textoAceptar: 'Restaurar',
         peligro: true,

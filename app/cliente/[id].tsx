@@ -12,7 +12,7 @@ import { cambiarFavorito, resumenCliente, type ClienteResumen } from '../../src/
 import type { Cotizacion } from '../../src/db/cotizaciones';
 import { buscarCotizaciones } from '../../src/db/listados';
 import { fechaCorta } from '../../src/lib/fechas';
-import { formatearMonto, hoyISO } from '../../src/lib/format';
+import { diaLocal, formatearMonto, hoyISO } from '../../src/lib/format';
 import { mostrarTelefono, normalizarTelefono } from '../../src/lib/mensajes';
 import { colores } from '../../src/theme';
 import { imagenes } from '../../src/ui/imagenes';
@@ -163,7 +163,7 @@ export default function FichaCliente() {
           <TituloSeccion titulo="Datos" />
           <FilaDato etiqueta="Dirección" valor={c.direccion || '—'} />
           <FilaDato etiqueta="Última cotización" valor={c.ultima ? fechaCorta(c.ultima) : '—'} />
-          <FilaDato etiqueta="Cliente desde" valor={c.creado_en ? fechaCorta(c.creado_en) : '—'} separador={!!c.nota} />
+          <FilaDato etiqueta="Cliente desde" valor={c.creado_en ? fechaCorta(diaLocal(c.creado_en)) : '—'} separador={!!c.nota} />
           {c.nota ? <FilaDato etiqueta="Nota" valor={c.nota} separador={false} /> : null}
         </Hoja>
       </Aparece>
