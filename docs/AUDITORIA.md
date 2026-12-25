@@ -160,3 +160,20 @@ publicarla en un hosting es una decisión del usuario.
 - Probar en un teléfono Android real: Expo Go, modo avión, permisos, avisos locales, compartir PDF y WhatsApp.
 - APK, piloto con 1 a 3 clientes y release v1.0.0 (los hace el usuario).
 - Enlace web de aprobación y aviso remoto de apertura (nota 1).
+
+## Revisión final BRIEF7 (24/12/2026)
+
+Recorrido en Expo web (puerto 8093) en celular 412×915 y tablet 820×1180, claro y oscuro, con las tres cuentas
+(Ramiro dueño, Lucía ayudante, Diego negocio vacío), comparando con las capturas de CrucePass.
+
+- **Login:** cabecera con imagen y velo, tarjeta superpuesta, campos con ícono, botón con degradado, «Acceso rápido
+  de prueba» que solo rellena y «Síguenos en redes» con íconos reales. Nombre y eslogan propios. Sin hallazgos.
+- **Inicio y menú:** 21 rutas recorridas sin errores de consola ni desbordes; barra inferior con el botón central
+  Cotizar; estados vacíos ilustrados con Diego; tablet con inicio en dos columnas.
+- **Acciones reales probadas:** nueva cotización con cliente y una partida a mano (queda COT-0015 «Esperando
+  respuesta» y sube a 15 en la lista), nuevo cliente (aparece en Clientes) y exportar las cotizaciones en CSV (se
+  descarga `cotizaya-cotizaciones-AAAA-MM-DD.csv`).
+- **Corregido:** la fecha de aprobación, de rechazo, «Cliente desde», los reclamos, el aviso de restaurar respaldo y
+  la fecha de aprobación del PDF tomaban el día de la marca en UTC; de noche (UTC−4) salía el día siguiente. Ahora
+  usan la fecha local (`diaLocal`).
+- **Verificación:** `tsc --noEmit` sin errores; `npm test` 18 suites y 78 pruebas en verde.
